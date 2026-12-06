@@ -243,3 +243,12 @@ col3.metric(
     "Desviación estándar del ingreso",
     f"${df_filtrado['MonthlyIncome'].std():,.2f}" if len(df_filtrado) > 1 else "$0"
 )
+# Visualizaciones
+st.write("---")
+st.header("Visualizaciones")
+
+st.subheader("Distribución de empleados según rotación")
+
+conteo_rotacion = df_filtrado["Attrition"].value_counts()
+
+st.bar_chart(conteo_rotacion)
