@@ -216,3 +216,30 @@ y fortalecer las estrategias de bienestar y permanencia del talento
 humano. También es importante hacer seguimiento periódico a los
 indicadores para identificar cambios en la rotación.
 """)
+# Exploración de datos
+st.write("---")
+st.header("Exploración de datos")
+
+st.write("Consulta los registros de empleados según los filtros seleccionados.")
+
+st.dataframe(df_filtrado, use_container_width=True)
+
+# Estadísticas descriptivas
+st.subheader("Estadísticas de los datos filtrados")
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric(
+    "Cantidad de registros",
+    len(df_filtrado)
+)
+
+col2.metric(
+    "Ingreso mensual promedio",
+    f"${df_filtrado['MonthlyIncome'].mean():,.2f}" if len(df_filtrado) > 0 else "$0"
+)
+
+col3.metric(
+    "Desviación estándar del ingreso",
+    f"${df_filtrado['MonthlyIncome'].std():,.2f}" if len(df_filtrado) > 1 else "$0"
+)
