@@ -252,3 +252,11 @@ st.subheader("Distribución de empleados según rotación")
 conteo_rotacion = df_filtrado["Attrition"].value_counts()
 
 st.bar_chart(conteo_rotacion)
+st.subheader("Rotación laboral según horas extras")
+
+rotacion_horas = pd.crosstab(
+    df_filtrado["OverTime"],
+    df_filtrado["Attrition"]
+)
+
+st.bar_chart(rotacion_horas)
