@@ -260,3 +260,8 @@ rotacion_horas = pd.crosstab(
 )
 
 st.bar_chart(rotacion_horas)
+st.subheader("Ingreso mensual promedio según rotación")
+
+ingreso_rotacion = df_filtrado.groupby("Attrition")["MonthlyIncome"].mean()
+
+st.bar_chart(ingreso_rotacion)
