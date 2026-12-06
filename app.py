@@ -265,3 +265,26 @@ st.subheader("Ingreso mensual promedio según rotación")
 ingreso_rotacion = df_filtrado.groupby("Attrition")["MonthlyIncome"].mean()
 
 st.bar_chart(ingreso_rotacion)
+# Validación estadística
+st.write("---")
+st.header("Validación estadística")
+
+from scipy.stats import chi2_contingency
+
+tabla_chi2 = pd.crosstab(
+    df_filtrado["OverTime"],
+    df_filtrado["Attrition"]
+)
+
+if tabla_chi2.shape == (2, 2):
+    chi2, p_valor, grados_libertad, frecuencias = chi2_contingency(tabla_chi2)
+
+    st.write(f"**Estadístico Chi-cuadrado:** {chi2:.4f}")
+    st.write(f"**Valor p:** {p_valor:.6f}")
+
+    if p_valor < 0.05:
+        st.success("Existe una asociación estadísticamente significativa entre las horas extras y la rotación laboral.")
+    else:
+        st.info("No se encontró una asociación estadísticamente significativa entre las horas extras y la rotación laboral.")
+else:
+    st.warning("No hay suficientes categorías en los datos filtrados para realizar la prueba.")
