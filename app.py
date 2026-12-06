@@ -280,7 +280,7 @@ if tabla_chi2.shape == (2, 2):
     chi2, p_valor, grados_libertad, frecuencias = chi2_contingency(tabla_chi2)
 
     st.write(f"**Estadístico Chi-cuadrado:** {chi2:.4f}")
-    st.write(f"**Valor p:** {p_valor:.6f}")
+    st.write(f"**Valor p:** {p_valor:.10f}")
 
     if p_valor < 0.05:
         st.success("Existe una asociación estadísticamente significativa entre las horas extras y la rotación laboral.")
