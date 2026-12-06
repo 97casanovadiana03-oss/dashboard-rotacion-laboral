@@ -35,7 +35,7 @@ https://97casanovadiana03-oss-dashboard-rotacion-laboral-app-304z1q.streamlit.ap
 
 En esta sección se presenta una evidencia visual de la aplicación desarrollada.
 
-*Agregar aquí una captura de pantalla del dashboard.*
+![Dashboard interactivo de rotación laboral](captura_dashboard.png)
 
 ## Ejecución local
 
